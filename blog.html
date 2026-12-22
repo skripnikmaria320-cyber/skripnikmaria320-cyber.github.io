@@ -1,0 +1,1466 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Нотатки про майбутнє — Блог про вибір професії</title>
+  <style>
+    /* ==========================================================================
+       1. ЗМІННІ ТА БАЗОВІ СТИЛІ (Тепла журнально-паперова палітра)
+       ========================================================================== */
+    :root {
+      --bg-paper: #F7F5F0;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #EFECE6;
+      --text-main: #1E242B;
+      --text-muted: #5A626A;
+      --accent-terracotta: #D95D39;
+      --accent-terracotta-soft: #FDF0EC;
+      --accent-sage: #3A6B5C;
+      --accent-sage-soft: #EAF2EF;
+      --border-color: #DFDBD2;
+      --shadow-soft: 0 2px 10px rgba(30, 36, 43, 0.04);
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --base-font-size: 16px;
+    }
+
+    /* Збільшений шрифт для зручного читання зі смартфона */
+    html.large-text {
+      --base-font-size: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: var(--base-font-size);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       2. ШАПКА САЙТУ ТА АДАПТИВНА НАВІГАЦІЯ
+       ========================================================================== */
+    .site-header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--accent-terracotta);
+      display: inline-block;
+    }
+
+    .brand-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Кнопка перемикання розміру шрифту */
+    .font-toggle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 6px 10px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .font-toggle:hover {
+      border-color: var(--accent-terracotta);
+    }
+
+    /* Бургер-кнопка (видима тільки на мобільних екранах) */
+    .burger-btn {
+      display: none;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Меню навігації */
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .main-nav a:hover {
+      background-color: var(--accent-sage-soft);
+      color: var(--accent-sage);
+    }
+
+    /* ==========================================================================
+       3. ОСНОВНА СІТКА МАКЕТА (Ноутбук: 2 колонки, Смартфон: 1 колонка)
+       ========================================================================== */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    /* Вступний банер журнального типу */
+    .hero-note {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-terracotta);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-sage);
+      background-color: var(--accent-sage-soft);
+      padding: 3px 9px;
+      border-radius: 5px;
+      margin-bottom: 8px;
+    }
+
+    .hero-note h1 {
+      font-size: 1.65rem;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .hero-note p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 78ch;
+    }
+
+    /* Панель пошуку та фільтрів */
+    .toolbar {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-family: inherit;
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-sage);
+      background-color: var(--bg-card);
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-btn {
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 6px 13px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .tag-btn:hover {
+      border-color: var(--accent-terracotta);
+    }
+
+    .tag-btn.active {
+      background-color: var(--accent-terracotta);
+      border-color: var(--accent-terracotta);
+      color: #FFFFFF;
+    }
+
+    /* Двоколонкова сітка: основна стрічка + бокова панель */
+    .layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 26px;
+      align-items: start;
+    }
+
+    /* ==========================================================================
+       4. КАРТКИ ДОПИСІВ БЛОГУ
+       ========================================================================== */
+    .post-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .post-card.hidden {
+      display: none;
+    }
+
+    .post-header {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .category-pill {
+      background-color: var(--accent-sage-soft);
+      color: var(--accent-sage);
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 5px;
+    }
+
+    .post-card h2 {
+      font-size: 1.4rem;
+      line-height: 1.3;
+      color: var(--text-main);
+    }
+
+    .post-card h3 {
+      font-size: 1.1rem;
+      margin: 22px 0 10px;
+      color: var(--text-main);
+    }
+
+    .post-card p {
+      margin-bottom: 14px;
+    }
+
+    .post-card ul {
+      margin: 0 0 16px 20px;
+    }
+
+    .post-card li {
+      margin-bottom: 7px;
+    }
+
+    /* Інтерактивна діаграма ринку праці (Рис. 7.2 підручника) */
+    .chart-widget {
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin: 20px 0;
+    }
+
+    .chart-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .chart-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .chart-switch {
+      display: inline-flex;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 3px;
+    }
+
+    .chart-tab {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 5px;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-family: inherit;
+    }
+
+    .chart-tab.active.grow-tab {
+      background-color: var(--accent-sage);
+      color: #FFFFFF;
+    }
+
+    .chart-tab.active.shrink-tab {
+      background-color: var(--accent-terracotta);
+      color: #FFFFFF;
+    }
+
+    .bar-item {
+      margin-bottom: 12px;
+    }
+
+    .bar-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
+
+    .bar-bg {
+      height: 10px;
+      background-color: #E2DFD7;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 5px;
+      transition: width 0.35s ease;
+    }
+
+    /* Порівняння фрілансу */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .compare-box {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      background-color: var(--bg-paper);
+    }
+
+    .compare-box.pros {
+      border-top: 3px solid var(--accent-sage);
+    }
+
+    .compare-box.cons {
+      border-top: 3px solid var(--accent-terracotta);
+    }
+
+    .compare-box h4 {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .compare-box.pros h4 {
+      color: var(--accent-sage);
+    }
+
+    .compare-box.cons h4 {
+      color: var(--accent-terracotta);
+    }
+
+    .compare-box ul {
+      margin-left: 18px;
+      margin-bottom: 0;
+      font-size: 0.9rem;
+    }
+
+    /* Врізка для Класифікатора професій */
+    .callout {
+      background-color: var(--accent-terracotta-soft);
+      border-left: 3px solid var(--accent-terracotta);
+      padding: 14px 16px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 18px 0;
+      font-size: 0.93rem;
+    }
+
+    /* Чекліст випускника */
+    .checklist-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background-color: var(--bg-subtle);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent-sage);
+      transition: width 0.25s ease;
+    }
+
+    .task-list {
+      list-style: none;
+      margin: 0 !important;
+      padding: 0;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .task-item:hover {
+      background-color: var(--bg-paper);
+    }
+
+    .task-item.completed {
+      background-color: var(--accent-sage-soft);
+      border-color: #C3D8D1;
+    }
+
+    .task-item.completed .task-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .task-item input[type="checkbox"] {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-sage);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-name {
+      font-weight: 600;
+      display: block;
+    }
+
+    .task-hint {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       5. МІНІ-ТЕСТ «ФОРМАТ РОБОТИ В МЕРЕЖІ»
+       ========================================================================== */
+    .quiz-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--accent-sage);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .quiz-question {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--bg-subtle);
+    }
+
+    .quiz-question:last-of-type {
+      border-bottom: none;
+    }
+
+    .quiz-question p {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--accent-sage);
+      background-color: var(--bg-paper);
+    }
+
+    .quiz-option input[type="radio"] {
+      accent-color: var(--accent-terracotta);
+      width: 16px;
+      height: 16px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-terracotta);
+      color: #FFFFFF;
+      border: none;
+      padding: 11px 20px;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .quiz-result {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--accent-sage-soft);
+      border: 1px solid #C3D8D1;
+      display: none;
+    }
+
+    .quiz-result.visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       6. БОКОВА ПАНЕЛЬ (Автор, Словник термінів, Нотатник учня)
+       ========================================================================== */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 84px;
+    }
+
+    .widget {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .widget-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Картка автора */
+    .author-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .author-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: var(--accent-sage);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .author-role {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .author-bio {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Акордеон словника термінів */
+    .glossary-item {
+      border-bottom: 1px solid var(--bg-subtle);
+      padding: 8px 0;
+    }
+
+    .glossary-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .glossary-term {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+    }
+
+    .glossary-term:hover {
+      color: var(--accent-terracotta);
+    }
+
+    .glossary-def {
+      display: none;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      padding-top: 6px;
+      line-height: 1.5;
+    }
+
+    .glossary-item.open .glossary-def {
+      display: block;
+    }
+
+    /* Нотатник учня */
+    .notes-area {
+      width: 100%;
+      min-height: 110px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.88rem;
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+      resize: vertical;
+      margin-bottom: 8px;
+    }
+
+    .notes-area:focus {
+      outline: none;
+      border-color: var(--accent-sage);
+      background-color: var(--bg-card);
+    }
+
+    .notes-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .clear-notes-btn {
+      background: none;
+      border: none;
+      color: var(--accent-terracotta);
+      cursor: pointer;
+      font-size: 0.78rem;
+      text-decoration: underline;
+    }
+
+    /* Повідомлення коли нічого не знайдено */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      margin-bottom: 24px;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    /* Підвал */
+    .site-footer {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       7. АДАПТИВНІСТЬ ДЛЯ ПЛАНШЕТІВ ТА СМАРТФОНІВ (@media)
+       ========================================================================== */
+    @media (max-width: 920px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .burger-btn {
+        display: inline-block;
+      }
+
+      .main-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 10px;
+        border-top: 1px solid var(--bg-subtle);
+      }
+
+      .main-nav.open {
+        display: flex;
+      }
+
+      .main-nav a {
+        padding: 10px 12px;
+        background-color: var(--bg-paper);
+      }
+
+      .hero-note {
+        padding: 18px;
+      }
+
+      .hero-note h1 {
+        font-size: 1.35rem;
+      }
+
+      .post-card, .quiz-card {
+        padding: 20px 18px;
+      }
+
+      .post-card h2 {
+        font-size: 1.22rem;
+      }
+
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .chart-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ШАПКА САЙТУ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <a href="#" class="brand-title">
+          <span class="brand-dot"></span>
+          Нотатки про майбутнє
+        </a>
+        <span class="brand-subtitle">Нотатки десятикласниці про професії майбутнього • Інформатика, § 7–8</span>
+      </div>
+
+      <div class="header-controls">
+        <button type="button" class="font-toggle" id="fontToggleBtn" title="Змінити розмір шрифту">Аа+</button>
+        <button type="button" class="burger-btn" id="burgerBtn" aria-expanded="false">☰ Меню</button>
+      </div>
+
+      <nav class="main-nav" id="mainNav" aria-label="Головна навігація">
+        <a href="#all-posts" data-nav-filter="all">Всі дописи</a>
+        <a href="#post-trends">Ринок праці</a>
+        <a href="#post-vr">Професія VR</a>
+        <a href="#post-tips">Поради</a>
+        <a href="#mini-quiz">Міні-тест</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- ВСТУПНИЙ БЛОК -->
+    <section class="hero-note">
+      <span class="hero-tag">Практична робота • Підручник О. Бондаренко (с. 34–43)</span>
+      <h1>Ким працювати у цифрову епоху та як не помилитися з вибором?</h1>
+      <p>Зібрала в одному блозі головні цифри про зміни на ринку праці, детальний розбір професії майбутнього за Вправою 7, короткий конспект про інформаційне суспільство та чекліст для випускників.</p>
+    </section>
+
+    <!-- ПАНЕЛЬ ПОШУКУ ТА РУБРИК -->
+    <section class="toolbar" id="all-posts" aria-label="Пошук та фільтрація статей">
+      <div class="search-row">
+        <input type="search" id="searchInput" class="search-input" placeholder="Пошук по статтях (наприклад: фріланс, VR, КПІ, е-урядування)...">
+      </div>
+      <div class="tags-row" id="tagButtons">
+        <button type="button" class="tag-btn active" data-tag="all">Усі статті</button>
+        <button type="button" class="tag-btn" data-tag="trends">Тренди ринку</button>
+        <button type="button" class="tag-btn" data-tag="future">Професії майбутнього</button>
+        <button type="button" class="tag-btn" data-tag="freelance">Фріланс</button>
+        <button type="button" class="tag-btn" data-tag="tips">Поради випускникам</button>
+      </div>
+    </section>
+
+    <!-- ОСНОВНА СІТКА: СТРІЧКА ДОПИСІВ + БОКОВА ПАНЕЛЬ -->
+    <div class="layout-grid">
+      <main id="postsFeed">
+        <!-- Повідомлення, якщо пошук не дав результатів -->
+        <div class="empty-state" id="emptyState">
+          <p><strong>За вашим запитом нічого не знайдено.</strong></p>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">Спробуйте змінити пошукове слово або оберіть рубрику «Усі статті».</p>
+        </div>
+
+        <!-- ДОПИС 1: Ринок праці та фріланс -->
+        <article class="post-card" id="post-trends" data-tags="trends freelance">
+          <div class="post-header">
+            <div class="post-meta">
+              <span class="category-pill">Тренди ринку • Фріланс</span>
+              <span>§ 7 (с. 34–37)</span>
+            </div>
+            <h2>Куди рухається ринок праці: що зникає, а що з'являється</h2>
+          </div>
+
+          <p>Сьогодні у світі налічується понад <strong>40 000 професій</strong>, але ринок праці змінюється швидше, ніж триває навчання у виші. Через автоматизацію та цифровізацію частина звичних професій поступово відходить у минуле: за даними Інституту підготовки кадрів ДСЗУ, скорочується попит на стенографістів, класичних листонош, креслярів, архіваріусів та майстрів із ремонту старої побутової техніки.</p>
+
+          <p>Натомість у Європейському Союзі зафіксовано чітку тенденцію: зростає попит на фахівців, які працюють з інформацією, технологіями, освітою та медициною.</p>
+
+          <!-- ІНТЕРАКТИВНА ДІАГРАМА З ПЕРЕМИКАЧЕМ (Рис. 7.2 підручника) -->
+          <div class="chart-widget">
+            <div class="chart-top">
+              <span class="chart-title">Прогноз змін зайнятості в ЄС (рис. 7.2 підручника)</span>
+              <div class="chart-switch">
+                <button type="button" class="chart-tab grow-tab active" data-chart="grow">Зростання попиту</button>
+                <button type="button" class="chart-tab shrink-tab" data-chart="shrink">Скорочення попиту</button>
+              </div>
+            </div>
+            <div id="chartBarsContainer"></div>
+          </div>
+
+          <h3>Інтернет-професії та фріланс: чи варто обирати?</h3>
+          <p>Окрему нішу займають професії, пов'язані безпосередньо з мережею: <strong>вебдизайнер, копірайтер, SEO-спеціаліст, модератор, блогер і влогер</strong>. Багато хто працює у форматі <strong>фрілансу</strong> — дистанційно без постійного штатного оформлення, знаходячи замовників на біржах (<em>Upwork, Freelancehunt, Freelance.ua</em>).</p>
+
+          <div class="compare-grid">
+            <div class="compare-box pros">
+              <h4>Переваги фрілансу</h4>
+              <ul>
+                <li>Вільний графік роботи та відсутність прив'язки до офісу.</li>
+                <li>Можливість самому обирати цікаві проєкти й замовників.</li>
+                <li>Доступ до глобального ринку праці з будь-якого міста.</li>
+              </ul>
+            </div>
+            <div class="compare-box cons">
+              <h4>Недоліки та ризики</h4>
+              <ul>
+                <li>Немає постійної ставки, оплачуваної відпустки чи лікарняних.</li>
+                <li>Потрібна висока самоорганізація та планування часу.</li>
+                <li>Ризик натрапити на шахраїв без безпечної угоди.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- ДОПИС 2: Професія майбутнього (Вправа 7) -->
+        <article class="post-card" id="post-vr" data-tags="future">
+          <div class="post-header">
+            <div class="post-meta">
+              <span class="category-pill">Професії майбутнього</span>
+              <span>Вправа 7 (с. 38–39)</span>
+            </div>
+            <h2>Розбір професії майбутнього: Архітектор віртуальної реальності</h2>
+          </div>
+
+          <p>У «Атласі нових професій» згадуються проєктувальники роботів, оператори БПЛА, сіті-фермери та наномедики. Для детального дослідження за завданням підручника я обрала професію <strong>архітектора віртуальної реальності (VR)</strong>.</p>
+
+          <h3>1. Чому ця професія приваблює?</h3>
+          <p>Вона поєднує програмування, 3D-моделювання та дизайн. VR-архітектор створює цифрові світи не лише для ігор, а й для корисних сфер: медичних тренажерів для хірургів, симуляторів для пілотів, віртуальних музеїв та інтерактивних навчальних класів.</p>
+
+          <h3>2. Специфіка, плюси, мінуси та необхідні якості</h3>
+          <ul>
+            <li><strong>Позитивні риси:</strong> творча самореалізація, висока затребуваність на міжнародному ринку, можливість дистанційної роботи.</li>
+            <li><strong>Негативні риси:</strong> значне навантаження на зір під час тестування VR-шоломів, сидячий спосіб життя, потреба постійно вивчати нові графічні рушії.</li>
+            <li><strong>Необхідні людські якості:</strong> просторове мислення, уява, уважність до дрібниць, посидючість та вміння працювати в команді.</li>
+          </ul>
+
+          <h3>3. Найвідоміші представники галузі</h3>
+          <p>Серед піонерів сучасної індустрії VR варто відзначити <strong>Палмера Лакі</strong> — винахідника та засновника компанії <em>Oculus VR</em>, який створив перший доступний шолом віртуальної реальності Oculus Rift, а також <strong>Джона Кармака</strong> — легендарного програміста 3D-графіки, який зробив величезний внесок у розвиток VR-технологій.</p>
+
+          <div class="callout">
+            <strong>4. Статус у Класифікаторі професій України (ДК 003:2010):</strong><br>
+            Окремої назви «Архітектор віртуальної реальності» у чинному Класифікаторі ще немає. Найближчі офіційні професії — <strong>2132.2 «Розробник комп’ютерних програм»</strong> та <strong>2139.2 «Професіонали в інших галузях обчислень»</strong>. Це молода професія, яка активно формується з <strong>2014–2016 років</strong> разом із появою серійних VR-гарнітур.
+          </div>
+
+          <h3>5. Прогноз попиту та де здобути освіту в Україні</h3>
+          <p>За даними досліджень ЄС, сектор <strong>«Інформація та комунікації»</strong> стабільно зростає (+9,19%). Впровадження VR у медицину, освіту та інженерію лише збільшуватиме попит на таких спеціалістів.</p>
+          <p><strong>Де навчатися:</strong> базову освіту можна здобути в провідних технічних ЗВО України — <em>КПІ ім. Ігоря Сікорського</em>, <em>НУ «Львівська політехніка»</em>, <em>ХНУРЕ</em> або <em>НТУ «Дніпровська політехніка»</em> за спеціальностями <strong>121 «Інженерія програмного забезпечення»</strong> та <strong>122 «Комп’ютерні науки»</strong>, поєднуючи навчання з практикою в рушіях <em>Unity</em> та <em>Unreal Engine</em>.</p>
+        </article>
+
+        <!-- ДОПИС 3: Інформаційне суспільство (§ 8) -->
+        <article class="post-card" id="post-society" data-tags="trends">
+          <div class="post-header">
+            <div class="post-meta">
+              <span class="category-pill">Інформаційне суспільство</span>
+              <span>§ 8 (с. 39–43)</span>
+            </div>
+            <h2>Інформаційне суспільство, етика та колективний інтелект</h2>
+          </div>
+
+          <p>Ми живемо в епоху переходу до <strong>інформаційного суспільства</strong>, де головним продуктом виробництва є знання та інформація. Для майбутнього фахівця важливо не просто вміти користуватися гаджетами, а й мати високу <strong>інформаційну культуру</strong>.</p>
+
+          <ul>
+            <li><strong>Електронне урядування (е-урядування):</strong> сучасна взаємодія громадян і держави онлайн. В Україні працюють офіційні портали <em>rada.gov.ua</em>, урядовий портал <em>kmu.gov.ua</em> та сервіс електронних петицій <em>petition.president.gov.ua</em>.</li>
+            <li><strong>Цифрова етика:</strong> повага до авторського права (не використовувати чужі тексти, фото чи код без дозволу), ввічливе спілкування та недопущення дій, що заважають іншим користувачам.</li>
+            <li><strong>Технології колективного інтелекту:</strong> здатність великої спільноти людей разом із комп'ютерними системами знаходити кращі рішення, ніж один експерт. Яскраві приклади — вільна енциклопедія <em>Wikipedia</em>, пошукові системи та розробка вільного програмного забезпечення.</li>
+          </ul>
+        </article>
+
+        <!-- ДОПИС 4: Чекліст випускника -->
+        <article class="post-card" id="post-tips" data-tags="tips">
+          <div class="post-header">
+            <div class="post-meta">
+              <span class="category-pill">Поради випускникам</span>
+              <span>Планування діяльності (§ 7, с. 37)</span>
+            </div>
+            <h2>Чекліст випускника: 5 кроків до вибору професії</h2>
+          </div>
+
+          <p>У підручнику зазначено, що будь-яку діяльність варто планувати у 4 етапи: <strong>постановка мети $\rightarrow$ програма дій $\rightarrow$ визначення ресурсів $\rightarrow$ аналіз результату</strong>. Відмічай кроки, які ти вже зробив — прогрес збережеться у твоєму браузері:</p>
+
+          <div class="checklist-status">
+            <span>Твій прогрес підготовки</span>
+            <span id="checklistCounter">0 / 5 виконано</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="checklistBar"></div>
+          </div>
+
+          <ul class="task-list" id="graduateChecklist">
+            <li class="task-item" data-step="1">
+              <input type="checkbox" id="chk1">
+              <label for="chk1">
+                <span class="task-name">1. Визначити ціль: сфера інтересів, а не лише назва професії</span>
+                <span class="task-hint">Подумай, що тобі ближче: робота з кодом, людьми, текстами, технікою чи дослідженнями.</span>
+              </label>
+            </li>
+            <li class="task-item" data-step="2">
+              <input type="checkbox" id="chk2">
+              <label for="chk2">
+                <span class="task-name">2. Скласти календарний план підготовки до вступу</span>
+                <span class="task-hint">Розподіли підготовку до НМТ по тижнях у Google Календарі або паперовому планері.</span>
+              </label>
+            </li>
+            <li class="task-item" data-step="3">
+              <input type="checkbox" id="chk3">
+              <label for="chk3">
+                <span class="task-name">3. Підтягнути англійську та цифрові навички</span>
+                <span class="task-hint">Знання іноземної мови відкриває доступ до світових курсів та міжнародних проєктів.</span>
+              </label>
+            </li>
+            <li class="task-item" data-step="4">
+              <input type="checkbox" id="chk4">
+              <label for="chk4">
+                <span class="task-name">4. Спробувати професію на практиці ще в школі</span>
+                <span class="task-hint">Пройди короткий безкоштовний курс, зверстай сайт або візьми участь в учнівському проєкті.</span>
+              </label>
+            </li>
+            <li class="task-item" data-step="5">
+              <input type="checkbox" id="chk5">
+              <label for="chk5">
+                <span class="task-name">5. Перевірити реальні вимоги на ринку праці</span>
+                <span class="task-hint">Переглянь вакансії на сайтах пошуку роботи та фріланс-біржах, щоб знати, які навички потрібні роботодавцям.</span>
+              </label>
+            </li>
+          </ul>
+        </article>
+
+        <!-- МІНІ-ТЕСТ ДЛЯ УЧНІВ -->
+        <section class="quiz-card" id="mini-quiz" aria-label="Міні-тест на профорієнтацію">
+          <div class="post-header">
+            <div class="post-meta">
+              <span class="category-pill" style="background-color: var(--accent-terracotta-soft); color: var(--accent-terracotta);">Інтерактив</span>
+              <span>4 короткі запитання</span>
+            </div>
+            <h2>Міні-тест: який формат роботи в мережі тобі ближчий?</h2>
+          </div>
+
+          <form id="careerQuizForm">
+            <div class="quiz-question">
+              <p>1. Яке шкільне завдання приносить тобі найбільше задоволення?</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q1" value="dev" required> Створити програму, сайт або 3D-модель</label>
+                <label class="quiz-option"><input type="radio" name="q1" value="creative"> Написати цікавий текст, змонтувати відео чи оформити презентацію</label>
+                <label class="quiz-option"><input type="radio" name="q1" value="science"> Проаналізувати таблиці, графіки та знайти закономірність</label>
+                <label class="quiz-option"><input type="radio" name="q1" value="media"> Організувати командну роботу, обговорення або вести сторінку класу</label>
+              </div>
+            </div>
+
+            <div class="quiz-question">
+              <p>2. Який графік та стиль роботи здається тобі найзручнішим?</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q2" value="dev" required> Робота над великим технологічним продуктом у команді розробників</label>
+                <label class="quiz-option"><input type="radio" name="q2" value="creative"> Вільний графік на фрілансі з різними творчими замовленнями</label>
+                <label class="quiz-option"><input type="radio" name="q2" value="science"> Спокійна дослідницька робота з точними даними та прогнозами</label>
+                <label class="quiz-option"><input type="radio" name="q2" value="media"> Постійне спілкування, ведення соцмереж та просування проєктів</label>
+              </div>
+            </div>
+
+            <div class="quiz-question">
+              <p>3. Що б ти хотів покращити у своєму місті чи школі за допомогою технологій?</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q3" value="dev" required> Зробити віртуальну екскурсію школою або зручний мобільний застосунок</label>
+                <label class="quiz-option"><input type="radio" name="q3" value="creative"> Розробити сучасний дизайн шкільного сайту та візуальний стиль</label>
+                <label class="quiz-option"><input type="radio" name="q3" value="science"> Провести опитування та побудувати аналітичну карту проблем району</label>
+                <label class="quiz-option"><input type="radio" name="q3" value="media"> Запустити шкільний медіапроєкт або блог для учнів</label>
+              </div>
+            </div>
+
+            <div class="quiz-question">
+              <p>4. Який інструмент із підручника тобі найцікавіше опанувати глибше?</p>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q4" value="dev" required> Мови програмування та середовища розробки</label>
+                <label class="quiz-option"><input type="radio" name="q4" value="creative"> Графічні та відеоредактори, системи керування контентом (CMS)</label>
+                <label class="quiz-option"><input type="radio" name="q4" value="science"> Табличні процесори, бази даних та інструменти візуалізації</label>
+                <label class="quiz-option"><input type="radio" name="q4" value="media"> Інструменти SEO-оптимізації та платформи для ведення блогів</label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary">Дізнатися результат</button>
+          </form>
+
+          <div class="quiz-result" id="quizResultBox"></div>
+        </section>
+      </main>
+
+      <!-- БОКОВА ПАНЕЛЬ (На ноутбуці справа, на телефоні знизу) -->
+      <aside class="sidebar">
+        <!-- Картка автора блогу -->
+        <div class="widget">
+          <div class="widget-title">Про автора блогу</div>
+          <div class="author-profile">
+            <div class="author-avatar">СК</div>
+            <div>
+              <div class="author-name">Скрипник Марія</div>
+              <div class="author-role">Учениця 10-Мі класу</div>
+            </div>
+          </div>
+          <p class="author-bio">Створила цей блог як практичну роботу з інформатики за матеріалами § 7–8 підручника О. Бондаренко.</p>
+        </div>
+
+        <!-- Словничок термінів із § 7–8 -->
+        <div class="widget">
+          <div class="widget-title">Словничок термінів (§ 7–8)</div>
+          <div class="glossary-list" id="glossaryList">
+            <div class="glossary-item open">
+              <button type="button" class="glossary-term">Фріланс <span>+</span></button>
+              <div class="glossary-def">Дистанційне виконання роботи без юридичного оформлення постійних штатних зобов'язань між замовником і виконавцем.</div>
+            </div>
+            <div class="glossary-item">
+              <button type="button" class="glossary-term">SEO-спеціаліст <span>+</span></button>
+              <div class="glossary-def">Фахівець, який оптимізує роботу сайту для підвищення його позицій у результатах пошукових систем.</div>
+            </div>
+            <div class="glossary-item">
+              <button type="button" class="glossary-term">Копірайтинг <span>+</span></button>
+              <div class="glossary-def">Написання унікальних інформаційних або рекламних статей на замовлення для сайтів і блогів.</div>
+            </div>
+            <div class="glossary-item">
+              <button type="button" class="glossary-term">Е-урядування <span>+</span></button>
+              <div class="glossary-def">Інформаційно-комунікаційна форма організації взаємодії органів державної влади із суспільством через Інтернет.</div>
+            </div>
+            <div class="glossary-item">
+              <button type="button" class="glossary-term">Колективний інтелект <span>+</span></button>
+              <div class="glossary-def">Здатність спільноти виробляти більш ефективні рішення, ніж найкраще з індивідуальних рішень.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Власні нотатки учня -->
+        <div class="widget">
+          <div class="widget-title">Мої нотатки до уроку</div>
+          <textarea id="studentNotes" class="notes-area" placeholder="Запиши сюди ідеї професій, які хочеш дослідити, або питання до вчителя..."></textarea>
+          <div class="notes-footer">
+            <span id="notesStatus">Зберігається автоматично</span>
+            <button type="button" class="clear-notes-btn" id="clearNotesBtn">Очистити</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ПІДВАЛ САЙТУ -->
+  <footer class="site-footer">
+    <span>Джерело: Інформатика (рівень стандарту), підручник для 10 (11) кл. / О. О. Бондаренко та ін. — § 7–8, с. 34–43.</span>
+    <span>Адаптивна верстка: HTML5 + CSS Grid/Flexbox + Vanilla JS</span>
+  </footer>
+
+  <!-- СКРИПТ ІНТЕРАКТИВНОСТІ -->
+  <script>
+    // 1. Мобільне бургер-меню та перемикач розміру шрифту
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mainNav = document.getElementById('mainNav');
+    const fontToggleBtn = document.getElementById('fontToggleBtn');
+
+    burgerBtn.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      burgerBtn.setAttribute('aria-expanded', isOpen);
+      burgerBtn.textContent = isOpen ? '✕ Закрити' : '☰ Меню';
+    });
+
+    // Закриваємо мобільне меню при кліку на посилання
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        burgerBtn.setAttribute('aria-expanded', 'false');
+        burgerBtn.textContent = '☰ Меню';
+      });
+    });
+
+    fontToggleBtn.addEventListener('click', () => {
+      const isLarge = document.documentElement.classList.toggle('large-text');
+      fontToggleBtn.textContent = isLarge ? 'Аа-' : 'Аа+';
+    });
+
+    // 2. Фільтрація дописів за рубриками та живий пошук
+    const tagButtons = document.querySelectorAll('.tag-btn');
+    const searchInput = document.getElementById('searchInput');
+    const postCards = document.querySelectorAll('.post-card');
+    const emptyState = document.getElementById('emptyState');
+
+    let currentTag = 'all';
+
+    function filterPosts() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      postCards.forEach(card => {
+        const tags = card.getAttribute('data-tags') || '';
+        const text = card.textContent.toLowerCase();
+
+        const matchesTag = currentTag === 'all' || tags.includes(currentTag);
+        const matchesQuery = query === '' || text.includes(query);
+
+        if (matchesTag && matchesQuery) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      emptyState.classList.toggle('visible', visibleCount === 0);
+    }
+
+    tagButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tagButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTag = btn.getAttribute('data-tag');
+        filterPosts();
+      });
+    });
+
+    searchInput.addEventListener('input', filterPosts);
+
+    // 3. Інтерактивна діаграма ринку праці (дані з рис. 7.2 підручника)
+    const chartData = {
+      grow: [
+        { label: 'Нерухомість, наука й техніка', value: '+20,13%', width: 92, color: 'var(--accent-sage)' },
+        { label: 'Адміністративна діяльність, підтримка', value: '+15,80%', width: 72, color: 'var(--accent-sage)' },
+        { label: 'Освіта', value: '+9,58%', width: 44, color: 'var(--accent-sage)' },
+        { label: 'Інформація та комунікації (ІКТ)', value: '+9,19%', width: 42, color: 'var(--accent-sage)' },
+        { label: 'Охорона здоров’я та соціальна робота', value: '+8,59%', width: 39, color: 'var(--accent-sage)' }
+      ],
+      shrink: [
+        { label: 'Видобуток вугілля та розробка кар’єрів', value: '-18,58%', width: 88, color: 'var(--accent-terracotta)' },
+        { label: 'Сільське господарство, лісництво, рибальство', value: '-18,08%', width: 85, color: 'var(--accent-terracotta)' },
+        { label: 'Електрика, газ, кондиціонування', value: '-10,90%', width: 52, color: 'var(--accent-terracotta)' },
+        { label: 'Промисловість', value: '-5,12%', width: 25, color: 'var(--accent-terracotta)' },
+        { label: 'Мистецтво та рекреація', value: '-4,77%', width: 23, color: 'var(--accent-terracotta)' }
+      ]
+    };
+
+    const chartBarsContainer = document.getElementById('chartBarsContainer');
+    const chartTabs = document.querySelectorAll('.chart-tab');
+
+    function renderChart(type) {
+      const items = chartData[type];
+      chartBarsContainer.innerHTML = items.map(item => `
+        <div class="bar-item">
+          <div class="bar-info">
+            <span>${item.label}</span>
+            <strong>${item.value}</strong>
+          </div>
+          <div class="bar-bg">
+            <div class="bar-fill" style="width: ${item.width}%; background-color: ${item.color};"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    chartTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        chartTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        renderChart(tab.getAttribute('data-chart'));
+      });
+    });
+
+    // Початкове відображення діаграми зростання
+    renderChart('grow');
+
+    // 4. Чекліст випускника зі збереженням у localStorage
+    const checklistItems = document.querySelectorAll('#graduateChecklist .task-item');
+    const checklistCounter = document.getElementById('checklistCounter');
+    const checklistBar = document.getElementById('checklistBar');
+    const CHECKLIST_KEY = 'career_blog_checklist_2026';
+
+    let savedSteps = {};
+    try {
+      savedSteps = JSON.parse(localStorage.getItem(CHECKLIST_KEY)) || {};
+    } catch (e) {
+      savedSteps = {};
+    }
+
+    function updateChecklistUI() {
+      const total = checklistItems.length;
+      const done = document.querySelectorAll('#graduateChecklist input:checked').length;
+      const percent = Math.round((done / total) * 100);
+      checklistCounter.textContent = `${done} / ${total} виконано`;
+      checklistBar.style.width = `${percent}%`;
+    }
+
+    checklistItems.forEach(item => {
+      const stepId = item.getAttribute('data-step');
+      const checkbox = item.querySelector('input[type="checkbox"]');
+
+      if (savedSteps[stepId]) {
+        checkbox.checked = true;
+        item.classList.add('completed');
+      }
+
+      checkbox.addEventListener('change', () => {
+        item.classList.toggle('completed', checkbox.checked);
+        savedSteps[stepId] = checkbox.checked;
+        try {
+          localStorage.setItem(CHECKLIST_KEY, JSON.stringify(savedSteps));
+        } catch (e) {}
+        updateChecklistUI();
+      });
+    });
+
+    updateChecklistUI();
+
+    // 5. Міні-тест «Який формат роботи в мережі тобі ближчий?»
+    const quizForm = document.getElementById('careerQuizForm');
+    const quizResultBox = document.getElementById('quizResultBox');
+
+    const quizProfiles = {
+      dev: {
+        title: 'ІТ-розробка, програмування та VR-технології',
+        desc: 'Тобі близьке створення цифрових продуктів із нуля. Варто придивитися до спеціальностей 121 «Інженерія програмного забезпечення», 122 «Комп’ютерні науки», веб-розробки або проєктування віртуальної реальності.'
+      },
+      creative: {
+        title: 'Творчий фріланс та цифровий дизайн',
+        desc: 'Твоя сильна сторона — візуальне мислення та робота з контентом. Тобі підійдуть професії вебдизайнера, копірайтера, 3D-художника або відеомонтажера з можливістю працювати на фріланс-біржах.'
+      },
+      science: {
+        title: 'Аналітика даних, наука та прогнозування',
+        desc: 'Ти вмієш бачити суть за цифрами. Зверни увагу на наукоємні напрями (які мають найбільший приріст зайнятості у ЄС +20,13%), аналіз даних, фінансову аналітику чи біоінформатику.'
+      },
+      media: {
+        title: 'Цифрові комунікації, медіа та SEO',
+        desc: 'Тобі легко вдається працювати з аудиторією та інформаційними потоками. Спробуй себе в SEO-оптимізації, модерації онлайн-спільнот, освітньому блогінгу або цифровому маркетингу.'
+      }
+    };
+
+    quizForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const scores = { dev: 0, creative: 0, science: 0, media: 0 };
+      const formData = new FormData(quizForm);
+
+      for (const value of formData.values()) {
+        if (scores[value] !== undefined) {
+          scores[value]++;
+        }
+      }
+
+      // Знаходимо напрям з найбільшою кількістю балів
+      let bestType = 'dev';
+      let maxScore = -1;
+      for (const [key, val] of Object.entries(scores)) {
+        if (val > maxScore) {
+          maxScore = val;
+          bestType = key;
+        }
+      }
+
+      const result = quizProfiles[bestType];
+      quizResultBox.innerHTML = `
+        <strong>Рекомендований напрям: ${result.title}</strong>
+        <p style="margin-top: 6px; margin-bottom: 0; font-size: 0.93rem;">${result.desc}</p>
+      `;
+      quizResultBox.classList.add('visible');
+    });
+
+    // 6. Акордеон словничка термінів
+    document.querySelectorAll('.glossary-term').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.toggle('open');
+        btn.querySelector('span').textContent = isOpen ? '−' : '+';
+      });
+    });
+
+    // 7. Нотатник учня у боковій панелі
+    const studentNotes = document.getElementById('studentNotes');
+    const clearNotesBtn = document.getElementById('clearNotesBtn');
+    const notesStatus = document.getElementById('notesStatus');
+    const NOTES_KEY = 'career_blog_notes_2026';
+
+    try {
+      studentNotes.value = localStorage.getItem(NOTES_KEY) || '';
+    } catch (e) {}
+
+    studentNotes.addEventListener('input', () => {
+      try {
+        localStorage.setItem(NOTES_KEY, studentNotes.value);
+        notesStatus.textContent = 'Збережено ✓';
+      } catch (e) {}
+    });
+
+    clearNotesBtn.addEventListener('click', () => {
+      studentNotes.value = '';
+      try {
+        localStorage.removeItem(NOTES_KEY);
+        notesStatus.textContent = 'Нотатки очищено';
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
